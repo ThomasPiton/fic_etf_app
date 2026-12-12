@@ -46,3 +46,5 @@ Code: MIT. Charts: [Highcharts](https://www.highcharts.com/), free for personal 
 ## ETF vs benchmark page
 
 `#benchmark` compares up to 8 of 14 US bond ETFs (AGG, BND, LQD, VCIT, VCSH, HYG, JNK, TLT, IEF, SHY, TIP, MBB, EMB, MUB) with a benchmark of your choice (AGG by default) since 2007: risk and return statistics (Sharpe vs BIL, beta, alpha, tracking error, information ratio, max drawdown, up/down capture), cumulative return, calendar-year returns, daily-return box plots by year, drawdowns, rolling beta and correlation, correlation matrix and regression scatter. Data: `public/data/universe_prices.csv` and `universe.json`.
+
+Holdings: `public/data/holdings.json` summarises iShares "Detailed Holdings and Analytics" downloads (AGG, LQD, HYG, TLT) with `scripts/build_holdings.py`: aggregates and top 10 lines only, as iShares content is for personal, non-commercial use.

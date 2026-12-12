@@ -57,3 +57,7 @@ table.data tr.bench td { font-weight: 600; background: #f6f8fa; }
 table.data td.neg { color: #b42318; }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
 table.stats td { white-space: nowrap; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+.small-title { font-size: 0.95rem; margin: 8px 0; }
+.nowrap { white-space: nowrap; }

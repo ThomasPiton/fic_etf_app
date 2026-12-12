@@ -3,6 +3,7 @@ import { SERIES_SLOTS } from '../../chartTheme'
 import { loadUniverse, type Range, type Universe } from '../../benchmark/compute'
 import type { Frequency } from '../../lib/stats'
 import { CalendarReturns, CorrelationHeatmap, CumulativePerf, DrawdownChart, RegressionScatter, RollingChart, YearlyBoxPlot } from './Charts'
+import { Holdings } from './Holdings'
 import { StatsTable } from './StatsTable'
 
 const MAX_SELECTION = SERIES_SLOTS.length
@@ -165,6 +166,7 @@ function Loaded({ u }: { u: Universe }) {
             </label>
             <RegressionScatter {...props} focus={focusTicker} />
           </section>
+          <section className="panel"><h2>Portfolio composition</h2><Holdings bench={bench} selection={selection} colorOf={colorOf} /></section>
         </>
       )}
     </div>
