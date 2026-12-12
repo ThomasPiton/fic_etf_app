@@ -70,3 +70,4 @@ table.stats td { white-space: nowrap; }
 .two-col > .card { margin: 0; }
 .two-col { margin: 18px 0; }
 table.stats th, table.stats td { padding: 4px 8px; }
+table.data td.weak { color: #8c959f; }

@@ -1,0 +1,90 @@
+{
+ "source": {
+  "yield": "Trailing 12-month distributions / price, Yahoo Finance, frozen",
+  "holdings": "iShares Detailed Holdings and Analytics, frozen"
+ },
+ "etfs": {
+  "AGG": {
+   "ttmYield": 4.154,
+   "yieldAsOf": "2026-12-11",
+   "holdings": {
+    "duration": 5.75,
+    "ytm": 5.33,
+    "asOf": "2026-12-10"
+   }
+  },
+  "BND": {
+   "ttmYield": 4.16,
+   "yieldAsOf": "2026-12-11"
+  },
+  "LQD": {
+   "ttmYield": 4.888,
+   "yieldAsOf": "2026-12-11",
+   "spreadSeries": "IG",
+   "holdings": {
+    "duration": 7.66,
+    "ytm": 6.04,
+    "asOf": "2026-12-10"
+   }
+  },
+  "VCIT": {
+   "ttmYield": 5.086,
+   "yieldAsOf": "2026-12-11",
+   "spreadSeries": "IG"
+  },
+  "VCSH": {
+   "ttmYield": 4.582,
+   "yieldAsOf": "2026-12-11",
+   "spreadSeries": "IG"
+  },
+  "HYG": {
+   "ttmYield": 6.19,
+   "yieldAsOf": "2026-12-11",
+   "spreadSeries": "HY",
+   "holdings": {
+    "duration": 3.14,
+    "ytm": 8.58,
+    "asOf": "2026-12-10"
+   }
+  },
+  "JNK": {
+   "ttmYield": 6.99,
+   "yieldAsOf": "2026-12-11",
+   "spreadSeries": "HY"
+  },
+  "TLT": {
+   "ttmYield": 4.786,
+   "yieldAsOf": "2026-12-11",
+   "holdings": {
+    "duration": 14.97,
+    "ytm": 5.36,
+    "asOf": "2026-12-10"
+   }
+  },
+  "IEF": {
+   "ttmYield": 4.076,
+   "yieldAsOf": "2026-12-11"
+  },
+  "SHY": {
+   "ttmYield": 3.612,
+   "yieldAsOf": "2026-12-11"
+  },
+  "TIP": {
+   "ttmYield": 4.703,
+   "yieldAsOf": "2026-12-11"
+  },
+  "MBB": {
+   "ttmYield": 4.444,
+   "yieldAsOf": "2026-12-11"
+  },
+  "EMB": {
+   "ttmYield": 5.539,
+   "yieldAsOf": "2026-12-11",
+   "spreadSeries": "HY"
+  },
+  "MUB": {
+   "ttmYield": 3.359,
+   "yieldAsOf": "2026-12-11"
+  }
+ }
+}

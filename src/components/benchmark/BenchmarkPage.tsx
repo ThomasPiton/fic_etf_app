@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { SERIES_SLOTS } from '../../chartTheme'
 import { loadUniverse, type Range, type Universe } from '../../benchmark/compute'
 import type { Frequency } from '../../lib/stats'
-import type { ReactNode } from 'react'
+import { Card } from '../Card'
 import { CalendarReturns, CorrelationHeatmap, CumulativePerf, DistributionCurves, DrawdownChart, RegressionScatter, RollingChart, YearlyBoxPlot } from './Charts'
 import { Holdings } from './Holdings'
 import { StatsTable } from './StatsTable'
@@ -21,18 +21,6 @@ function shiftYears(date: string, years: number): string {
   const d = new Date(`${date}T00:00:00Z`)
   d.setUTCFullYear(d.getUTCFullYear() - years)
   return d.toISOString().slice(0, 10)
-}
-
-function Card({ title, note, tools, children }: { title: string; note?: string; tools?: ReactNode; children: ReactNode }) {
-  return (
-    <section className="card">
-      <div className="card-head">
-        <div><h2>{title}</h2>{note && <p className="muted small">{note}</p>}</div>
-        {tools && <div className="card-tools">{tools}</div>}
-      </div>
-      {children}
-    </section>
-  )
 }
 
 export function BenchmarkPage() {
