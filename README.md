@@ -1,1 +1,44 @@
-# fic_etf_app
+# Bond ETF Performance Decomposer
+
+Where does a bond ETF's daily return come from? This static React app splits the daily total return of **LQD, HYG, TLT and IEF** (2019 to today) into:
+
+```
+r(t) = carry(t) − D × Δy(t) − SD × ΔOAS(t) + residual(t)
+```
+
+- **Carry**: Treasury yield + OAS accrued over the days elapsed.
+- **Rates**: −duration × change in the Treasury yield interpolated at the ETF's duration.
+- **Spread**: −spread duration × change in the credit spread (LQD, HYG).
+- **Residual**: basket mismatch, convexity and, in stress, the ETF's premium / discount to NAV.
+
+Views: cumulative contributions, March 2020 stress, 2022 rate shock, empirical (rolling-regression) durations vs factsheet, an analysis note and the methodology.
+
+## How it works
+
+- All data is frozen in `public/data/` (CSV + JSON). The site makes **no external call**; every calculation runs in the browser (TypeScript, `src/lib/`).
+- `scripts/fetch_data.py` documents how the files were produced (one-off, never run by the site).
+
+| File | Source |
+|---|---|
+| `prices.csv` | Yahoo Finance adjusted close (total return) |
+| `rates.csv` | FRED DGS2, DGS5, DGS7, DGS10, DGS20, DGS30 |
+| `spreads.csv` | ICE BofA US Corporate / High Yield OAS (FRED, from Dec 2023), Moody's Baa−10y proxy before (see Methodology) |
+| `moodys.csv` | FRED BAA10Y, AAA10Y |
+| `etf_params.json` | Default durations (approximate, iShares factsheets) |
+
+## Develop
+
+```bash
+npm install
+npm run dev     # local server
+npm test        # unit tests (Vitest)
+npm run build   # static site in dist/
+```
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds, tests and publishes to GitHub Pages on every push to `main`. One-time setup: make the repository public (Pages on private repositories needs a paid plan), then **Settings → Pages → Source: GitHub Actions**. The site is served at `https://<user>.github.io/fic_etf_app/`.
+
+## Licences
+
+Code: MIT. Charts: [Highcharts](https://www.highcharts.com/), free for personal and non-commercial use only. FRED and ICE data are subject to their providers' terms. Not investment advice.
