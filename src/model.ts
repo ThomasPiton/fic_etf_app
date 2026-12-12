@@ -10,11 +10,16 @@ export interface Aligned {
   oas?: number[]
 }
 
+/** First date kept: the first return of the analysis period (2 Jan 2019) needs the 31 Dec 2018 close. */
+export const START_DATE = '2018-12-31'
+
 /** Align prices, curve and (for credit ETFs) spreads on common dates. Computed once per ETF. */
 export function alignEtf(data: Dataset, etf: EtfId): Aligned {
   const spreadCol = data.params[etf].spreadSeries
   const cols = [etf, ...CURVE_SERIES, ...(spreadCol ? [spreadCol] : [])]
-  const t = alignTables([data.prices, data.rates, ...(spreadCol ? [data.spreads] : [])], cols)
+  const all = alignTables([data.prices, data.rates, ...(spreadCol ? [data.spreads] : [])], cols)
+  const from = all.dates.findIndex((d) => d >= START_DATE)
+  const t = { dates: all.dates.slice(from), cols: Object.fromEntries(cols.map((c) => [c, all.cols[c].slice(from)])) }
   return {
     dates: t.dates,
     prices: t.cols[etf],

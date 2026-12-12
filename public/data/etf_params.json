@@ -1,9 +1,30 @@
 {
   "_note": "Default durations are approximate values from iShares factsheets; verify against the latest factsheet before publishing.",
   "etfs": {
-    "LQD": { "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF", "duration": 8.2, "spreadDuration": 8.2, "spreadSeries": "BAMLC0A0CM" },
-    "HYG": { "name": "iShares iBoxx $ High Yield Corporate Bond ETF", "duration": 3.0, "spreadDuration": 3.0, "spreadSeries": "BAMLH0A0HYM2" },
-    "TLT": { "name": "iShares 20+ Year Treasury Bond ETF", "duration": 16.0, "spreadDuration": 0, "spreadSeries": null },
-    "IEF": { "name": "iShares 7-10 Year Treasury Bond ETF", "duration": 7.1, "spreadDuration": 0, "spreadSeries": null }
-  }
+    "LQD": {
+      "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+      "duration": 8.2,
+      "spreadDuration": 8.2,
+      "spreadSeries": "IG"
+    },
+    "HYG": {
+      "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+      "duration": 3.0,
+      "spreadDuration": 3.0,
+      "spreadSeries": "HY"
+    },
+    "TLT": {
+      "name": "iShares 20+ Year Treasury Bond ETF",
+      "duration": 16.0,
+      "spreadDuration": 0,
+      "spreadSeries": null
+    },
+    "IEF": {
+      "name": "iShares 7-10 Year Treasury Bond ETF",
+      "duration": 7.1,
+      "spreadDuration": 0,
+      "spreadSeries": null
+    }
+  },
+  "spreadsNote": "ICE BofA US Corporate (IG) and US High Yield (HY) option-adjusted spreads from FRED since 12 Dec 2023. FRED only keeps the last three years of ICE data, so earlier values are a proxy: Moody's Baa minus 10-year Treasury spread (FRED BAA10Y), scaled by a beta estimated on 5-day changes over the overlap (IG 0.60, R\u00b2 0.64; HY 2.31, R\u00b2 0.49) and spliced to be continuous. Calibrated in a calm regime, the proxy understates the March 2020 move in IG spreads (peak about 2.7% vs about 4% for the actual index), so part of LQD's stress spread effect shows up in the residual; the empirical durations tab estimates the sensitivity directly instead."
 }

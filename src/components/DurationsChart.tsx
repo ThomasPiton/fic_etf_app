@@ -27,7 +27,7 @@ export function DurationsChart({ e, etf, duration, spreadDuration, window }: {
     return {
       title: { text: `${etf}: empirical vs factsheet durations`, align: 'left' },
       subtitle: { text: `Rolling ${window}-day OLS of (total return − carry) on Δyield${e.spread ? ' and ΔOAS' : ''}; duration = −β`, align: 'left' },
-      rangeSelector: { selected: 4 },
+      rangeSelector: { selected: 5 },
       legend: { enabled: true },
       yAxis: { title: { text: 'Years' }, opposite: false },
       tooltip: { shared: true, valueDecimals: 2, valueSuffix: ' y' },

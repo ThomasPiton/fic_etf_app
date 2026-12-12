@@ -3,16 +3,18 @@ import { Controls } from './components/Controls'
 import { CumulativeChart } from './components/CumulativeChart'
 import { DailyChart, type MarketEvent } from './components/DailyChart'
 import { DurationsChart } from './components/DurationsChart'
+import { Analysis } from './components/Analysis'
 import { Methodology } from './components/Methodology'
 import { loadDataset, type Dataset, type EtfId } from './data'
 import { alignEtf, empiricalDurations, runDecomposition } from './model'
 
-type Tab = 'overview' | 'covid' | 'hikes' | 'durations' | 'method'
+type Tab = 'overview' | 'covid' | 'hikes' | 'durations' | 'analysis' | 'method'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'covid', label: 'March 2020 stress' },
   { id: 'hikes', label: '2022 rate shock' },
   { id: 'durations', label: 'Empirical durations' },
+  { id: 'analysis', label: 'Analysis note' },
   { id: 'method', label: 'Methodology' },
 ]
 
@@ -32,10 +34,17 @@ const HIKE_EVENTS: MarketEvent[] = [
 export default function App() {
   const [data, setData] = useState<Dataset | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [tab, setTab] = useState<Tab>('overview')
+  const [tab, setTabState] = useState<Tab>(() => {
+    const h = window.location.hash.slice(1)
+    return TABS.some((t) => t.id === h) ? (h as Tab) : 'overview'
+  })
+  const setTab = (t: Tab) => {
+    setTabState(t)
+    history.replaceState(null, '', `#${t}`)
+  }
   const [etf, setEtf] = useState<EtfId>('LQD')
   const [overrides, setOverrides] = useState<Partial<Record<EtfId, { d?: number; sd?: number }>>>({})
-  const [window, setWindow] = useState(60)
+  const [regWindow, setRegWindow] = useState(60)
 
   useEffect(() => {
     loadDataset().then(setData).catch((e: Error) => setError(e.message))
@@ -47,7 +56,7 @@ export default function App() {
   const spreadDuration = overrides[etf]?.sd ?? params?.spreadDuration ?? 0
   const hasSpread = !!aligned?.oas
   const d = useMemo(() => (aligned ? runDecomposition(aligned, duration, spreadDuration) : null), [aligned, duration, spreadDuration])
-  const emp = useMemo(() => (d && tab === 'durations' ? empiricalDurations(d, hasSpread, window) : null), [d, hasSpread, window, tab])
+  const emp = useMemo(() => (d && tab === 'durations' ? empiricalDurations(d, hasSpread, regWindow) : null), [d, hasSpread, regWindow, tab])
 
   if (error) return <main><h1>Bond ETF Performance Decomposer</h1><p className="error">Data could not be loaded: {error}</p></main>
   if (!data || !params || !d) return <main><p className="muted">Loading data…</p></main>
@@ -65,7 +74,7 @@ export default function App() {
           <button key={t.id} className={t.id === tab ? 'active' : ''} onClick={() => setTab(t.id)}>{t.label}</button>
         ))}
       </nav>
-      {tab !== 'method' && (
+      {tab !== 'method' && tab !== 'analysis' && (
         <Controls
           etf={etf}
           onEtf={setEtf}
@@ -77,19 +86,20 @@ export default function App() {
           onReset={() => setOverrides((o) => ({ ...o, [etf]: {} }))}
         />
       )}
-      {d.dates.length < 2 && tab !== 'method' && <p className="error">Not enough overlapping data for {etf}.</p>}
+      {d.dates.length < 2 && tab !== 'method' && tab !== 'analysis' && <p className="error">Not enough overlapping data for {etf}.</p>}
       {tab === 'overview' && <CumulativeChart d={d} etf={etf} hasSpread={hasSpread} />}
       {tab === 'covid' && <DailyChart d={d} etf={etf} from="2020-02-14" to="2020-04-30" title="March 2020 stress" events={COVID_EVENTS} hasSpread={hasSpread} />}
       {tab === 'hikes' && <DailyChart d={d} etf={etf} from="2022-01-03" to="2022-12-30" title="2022 rate shock" events={HIKE_EVENTS} hasSpread={hasSpread} />}
       {tab === 'durations' && emp && (
         <>
           <label className="field slider">
-            <span>Regression window: {window} days</span>
-            <input type="range" min={20} max={250} step={5} value={window} onChange={(e) => setWindow(Number(e.target.value))} />
+            <span>Regression window: {regWindow} days</span>
+            <input type="range" min={20} max={250} step={5} value={regWindow} onChange={(e) => setRegWindow(Number(e.target.value))} />
           </label>
-          <DurationsChart e={emp} etf={etf} duration={duration} spreadDuration={spreadDuration} window={window} />
+          <DurationsChart e={emp} etf={etf} duration={duration} spreadDuration={spreadDuration} window={regWindow} />
         </>
       )}
+      {tab === 'analysis' && <Analysis />}
       {tab === 'method' && <Methodology spreadsNote={data.spreadsNote} />}
       <footer className="muted">Data frozen as of {data.prices.dates[data.prices.dates.length - 1]}. Not investment advice.</footer>
     </main>

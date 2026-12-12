@@ -36,7 +36,7 @@ r_t = carry_t − D × Δy_t − SD × ΔOAS_t + résidu_t
 2. **March 2020 stress** : zoom préréglé du 14/02 au 30/04/2020, barres quotidiennes empilées par composante, avec annotations (15/03 baisse de taux Fed, 23/03 annonce des achats d'ETF de crédit par la Fed).
 3. **2022 rate shock** : même vue sur 2022, où l'effet taux domine.
 4. **Empirical durations** : bêtas glissants vs factsheet, curseur de fenêtre.
-5. **Methodology & notes** : formules, sources avec liens, limites, et la note d'analyse (environ une page) pour l'entretien.
+5. **Analysis note** puis **Methodology** : formules, sources avec liens, limites, et la note d'analyse (environ une page) pour l'entretien.
 
 ### 2.5 Cas limites et erreurs
 - Jour férié sur une série et pas sur l'autre : jointure interne sur les dates, le rendement est calculé entre deux dates communes consécutives (portage proratisé aux jours écoulés).
@@ -64,7 +64,7 @@ r_t = carry_t − D × Δy_t − SD × ΔOAS_t + résidu_t
 - Fichiers servis tels quels depuis `public/data/` :
 - `public/data/prices.csv` : date, LQD, HYG, TLT, IEF (cours ajustés, source Yahoo Finance).
 - `public/data/rates.csv` : date, DGS2, DGS5, DGS7, DGS10, DGS20, DGS30 (FRED, en %).
-- `public/data/spreads.csv` : date, BAMLC0A0CM, BAMLH0A0HYM2 (FRED, en %).
+- `public/data/spreads.csv` : date, IG, HY (en %), PROXY (1 avant le 12/12/2023).
 - `public/data/etf_params.json` : duration et spread duration par défaut, date et source du factsheet.
 - `scripts/fetch_data.py` : script de téléchargement exécuté une fois hors site (documenté, non appelé par l'app).
 - Stack : Vite + React + TypeScript, Highcharts / Highstock (`highcharts-react-official`), PapaParse pour les CSV, Vitest pour les tests.
@@ -72,6 +72,6 @@ r_t = carry_t − D × Δy_t − SD × ΔOAS_t + résidu_t
 
 ## 6. Questions ouvertes
 - FRED refuse les connexions depuis l'environnement cloud : Thomas téléchargera les CSV FRED chez lui (liens fournis).
-- **Constaté le 12/12** : FRED ne fournit les OAS ICE BofA que depuis le 12/12/2023 (fenêtre glissante de 3 ans). Choix du remplaçant pour 2019-2023 en attente de Thomas (proxy Moody's BAA10Y/AAA10Y calibré sur ICE recommandé) ; `public/data/spreads_ice.csv` conservé pour la calibration.
+- **Constaté le 12/12** : FRED ne fournit les OAS ICE BofA que depuis le 12/12/2023 (fenêtre glissante de 3 ans). Choix de Thomas : proxy Moody's BAA10Y avant cette date, bêta calibré sur les variations à 5 jours pendant le recouvrement (IG 0,60 ; HY 2,31), raccordé de façon continue. Colonnes IG, HY, PROXY dans `spreads.csv` ; `spreads_ice.csv` et `moodys.csv` conservés pour la traçabilité.
 - Le dépôt `fic_etf_app` est privé : GitHub Pages exigera de le passer en public (ou un compte GitHub Pro).
 - Licence Highcharts : gratuite pour un usage personnel non commercial, à mentionner dans le README.
