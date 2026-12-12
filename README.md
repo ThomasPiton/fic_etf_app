@@ -25,6 +25,7 @@ Views: cumulative contributions, March 2020 stress, 2022 rate shock, empirical (
 | `spreads.csv` | ICE BofA US Corporate / High Yield OAS (FRED, from Dec 2023), Moody's Baa−10y proxy before (see Methodology) |
 | `moodys.csv` | FRED BAA10Y, AAA10Y |
 | `etf_params.json` | Default durations (approximate, iShares factsheets) |
+| `premium.csv` | Close / NAV − 1 for AGG, LQD, HYG, TLT (iShares NAV history, Yahoo unadjusted close) |
 
 ## Develop
 

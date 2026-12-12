@@ -25,3 +25,13 @@ test.each([['TLT', 16.0], ['IEF', 7.1]])('%s: rates effect explains daily return
   console.log(etf, 'corr', c.toFixed(3), 'days', d.total.length)
   expect(c).toBeGreaterThan(0.9)
 })
+
+test('premium split: residual = change in premium + model miss, and LQD discount peaks on 19 March 2020', async () => {
+  const { alignEtf, premiumAnalysis, runDecomposition } = await import('../model')
+  const data = { prices: load('prices.csv'), rates: load('rates.csv'), spreads: load('spreads.csv'), premium: load('premium.csv'), params: JSON.parse(readFileSync(new URL('../../public/data/etf_params.json', import.meta.url), 'utf8')).etfs, spreadsNote: '' }
+  const d = runDecomposition(alignEtf(data, 'LQD'), 8.2, 8.2)
+  const p = premiumAnalysis(data, 'LQD', d)!
+  p.residual.forEach((r, i) => expect(Math.abs(p.dPremium[i] + p.navResidual[i] - r)).toBeLessThan(1e-12))
+  const march = p.levelDates.flatMap((x, i) => (x.startsWith('2020-03') ? [[x, p.level[i]] as const] : []))
+  expect(march.reduce((m, v) => (v[1] < m[1] ? v : m))[0]).toBe('2020-03-19')
+})

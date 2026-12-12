@@ -17,6 +17,7 @@ export function Methodology({ spreadsNote }: { spreadsNote: string }) {
         <li>Treasury yields: FRED, series DGS2, DGS5, DGS7, DGS10, DGS20, DGS30.</li>
         <li>Credit spreads: {spreadsNote || 'see data/spreads.csv.'}</li>
         <li>Default durations: iShares factsheets (approximate, editable in the controls).</li>
+        <li>Premium / discount: iShares daily NAV history vs Yahoo Finance unadjusted closes (LQD, HYG, TLT).</li>
       </ul>
       <p className="muted">Data is frozen in the repository; the site makes no external call. Charts use Highcharts under its free non-commercial licence.</p>
     </article>

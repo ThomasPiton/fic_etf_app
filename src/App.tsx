@@ -6,16 +6,18 @@ import { DurationsChart } from './components/DurationsChart'
 import { Analysis } from './components/Analysis'
 import { BenchmarkPage } from './components/benchmark/BenchmarkPage'
 import { Methodology } from './components/Methodology'
+import { PremiumView } from './components/PremiumView'
 import { loadDataset, type Dataset, type EtfId } from './data'
-import { alignEtf, empiricalDurations, runDecomposition } from './model'
+import { alignEtf, empiricalDurations, premiumAnalysis, runDecomposition } from './model'
 
-type Tab = 'overview' | 'covid' | 'hikes' | 'durations' | 'analysis' | 'method'
+type Tab = 'overview' | 'covid' | 'hikes' | 'durations' | 'premium' | 'analysis' | 'method'
 type Page = 'decomposer' | 'benchmark'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'covid', label: 'March 2020 stress' },
   { id: 'hikes', label: '2022 rate shock' },
   { id: 'durations', label: 'Empirical durations' },
+  { id: 'premium', label: 'Premium / discount' },
   { id: 'analysis', label: 'Analysis note' },
   { id: 'method', label: 'Methodology' },
 ]
@@ -63,6 +65,7 @@ export default function App() {
   const spreadDuration = overrides[etf]?.sd ?? params?.spreadDuration ?? 0
   const hasSpread = !!aligned?.oas
   const d = useMemo(() => (aligned ? runDecomposition(aligned, duration, spreadDuration) : null), [aligned, duration, spreadDuration])
+  const prem = useMemo(() => (data && d && tab === 'premium' ? premiumAnalysis(data, etf, d) : null), [data, d, etf, tab])
   const emp = useMemo(() => (d && tab === 'durations' ? empiricalDurations(d, hasSpread, regWindow) : null), [d, hasSpread, regWindow, tab])
 
   const header = (
@@ -119,6 +122,7 @@ export default function App() {
           <DurationsChart e={emp} etf={etf} duration={duration} spreadDuration={spreadDuration} window={regWindow} />
         </>
       )}
+      {tab === 'premium' && (prem ? <PremiumView p={prem} etf={etf} /> : <p className="muted">No NAV history for {etf}: premium data is available for LQD, HYG and TLT.</p>)}
       {tab === 'analysis' && <Analysis />}
       {tab === 'method' && <Methodology spreadsNote={data.spreadsNote} />}
       <footer className="muted">Data frozen as of {data.prices.dates[data.prices.dates.length - 1]}. Not investment advice.</footer>
