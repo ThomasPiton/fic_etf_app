@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { annualizedReturn, boxStats, calendarReturns, capture, maxDrawdown, periodEnds, regress, rollingBetaCorr, simpleReturns, std } from './stats'
+import { annualizedReturn, kde, moments, boxStats, calendarReturns, capture, maxDrawdown, periodEnds, regress, rollingBetaCorr, simpleReturns, std } from './stats'
 
 describe('periodEnds', () => {
   const dates = ['2020-01-30', '2020-01-31', '2020-02-03', '2020-02-07', '2020-02-10', '2020-02-28', '2020-03-02']
@@ -73,3 +73,13 @@ test('rolling beta and correlation', () => {
 })
 
 test('simple returns', () => expect(simpleReturns([100, 110, 99])).toEqual([0.10000000000000009, -0.09999999999999998]))
+
+test('kde integrates to about 1 and moments of a symmetric sample', () => {
+  const x = Array.from({ length: 400 }, (_, i) => Math.sin(i * 12.9898) * 0.01)
+  const grid = Array.from({ length: 401 }, (_, i) => -0.03 + i * 0.00015)
+  const area = kde(x, grid).reduce((s, v) => s + v * 0.00015, 0)
+  expect(area).toBeGreaterThan(0.98)
+  expect(area).toBeLessThan(1.02)
+  const m = moments([-2, -1, 0, 1, 2])
+  expect(m.skew).toBeCloseTo(0, 12)
+})

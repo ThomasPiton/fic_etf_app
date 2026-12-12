@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { SERIES_SLOTS } from '../../chartTheme'
 import { loadUniverse, type Range, type Universe } from '../../benchmark/compute'
 import type { Frequency } from '../../lib/stats'
-import { CalendarReturns, CorrelationHeatmap, CumulativePerf, DrawdownChart, RegressionScatter, RollingChart, YearlyBoxPlot } from './Charts'
+import type { ReactNode } from 'react'
+import { CalendarReturns, CorrelationHeatmap, CumulativePerf, DistributionCurves, DrawdownChart, RegressionScatter, RollingChart, YearlyBoxPlot } from './Charts'
 import { Holdings } from './Holdings'
 import { StatsTable } from './StatsTable'
 
@@ -20,6 +21,18 @@ function shiftYears(date: string, years: number): string {
   const d = new Date(`${date}T00:00:00Z`)
   d.setUTCFullYear(d.getUTCFullYear() - years)
   return d.toISOString().slice(0, 10)
+}
+
+function Card({ title, note, tools, children }: { title: string; note?: string; tools?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="card">
+      <div className="card-head">
+        <div><h2>{title}</h2>{note && <p className="muted small">{note}</p>}</div>
+        {tools && <div className="card-tools">{tools}</div>}
+      </div>
+      {children}
+    </section>
+  )
 }
 
 export function BenchmarkPage() {
@@ -43,6 +56,7 @@ function Loaded({ u }: { u: Universe }) {
   const [metric, setMetric] = useState<'beta' | 'corr'>('beta')
   const [focus, setFocus] = useState<string>(u.meta.defaultSelection[0])
   const [lastYears, setLastYears] = useState<number | null>(8)
+  const [distYear, setDistYear] = useState<number | null>(null)
   const [message, setMessage] = useState<string | null>(null)
 
   const range: Range = useMemo(() => {
@@ -72,11 +86,16 @@ function Loaded({ u }: { u: Universe }) {
     setSlots({ ...slots, [t]: free < 0 ? 0 : free })
   }
   const focusTicker = selection.includes(focus) ? focus : selection[0]
+  const yearsInRange = useMemo(() => {
+    const out: number[] = []
+    for (let y = Number(range.from.slice(0, 4)); y <= Number(range.to.slice(0, 4)); y++) out.push(y)
+    return out.reverse()
+  }, [range])
   const props = { u, bench, selection, colorOf, range, freq }
 
   return (
     <div className="bench-page">
-      <section className="panel controls-grid">
+      <section className="panel controls-grid sticky">
         <label className="field">
           <span>Benchmark</span>
           <select value={bench} onChange={(e) => setBench(e.target.value)}>
@@ -130,43 +149,68 @@ function Loaded({ u }: { u: Universe }) {
 
       {selection.length === 0 ? <p className="muted">Select at least one ETF to compare.</p> : (
         <>
-          <section className="panel"><h2>Risk and return statistics</h2><StatsTable {...props} /></section>
-          <section className="panel"><CumulativePerf {...props} /></section>
-          <section className="panel"><CalendarReturns {...props} /></section>
-          <section className="panel">
-            <div className="field inline">
-              <span>Years shown</span>
+          <Card title="Risk and return" note="Click a column to sort. Returns, volatility, correlation and capture ratios in %.">
+            <StatsTable {...props} />
+          </Card>
+          <Card title="Performance" note="Cumulative total return, rebased to 0% at the start of the visible window (use the navigator to zoom)."><CumulativePerf {...props} /></Card>
+          <Card title="Calendar-year returns" note="* partial year: fund launch, period start or year to date."><CalendarReturns {...props} /></Card>
+          <Card
+            title="Return distribution"
+            note="Kernel density of daily returns (x axis clipped to the 0.5–99.5 percentiles). Fat tails and skew matter more than volatility in a stress."
+            tools={
+              <label className="field inline">
+                <span>Year</span>
+                <select value={distYear ?? ''} onChange={(e) => setDistYear(e.target.value ? Number(e.target.value) : null)}>
+                  <option value="">Whole period</option>
+                  {yearsInRange.map((y) => <option key={y} value={y}>{y}</option>)}
+                </select>
+              </label>
+            }
+          >
+            <DistributionCurves {...props} year={distYear && yearsInRange.includes(distYear) ? distYear : null} />
+          </Card>
+          <Card
+            title="Daily returns by year"
+            tools={
               <div className="segmented">
                 {[5, 8, null].map((n) => <button key={String(n)} className={lastYears === n ? 'active' : ''} onClick={() => setLastYears(n)}>{n ? `Last ${n}` : 'All'}</button>)}
               </div>
-            </div>
+            }
+          >
             <YearlyBoxPlot {...props} lastYears={lastYears} />
-          </section>
-          <section className="panel"><DrawdownChart {...props} /></section>
-          <section className="panel">
-            <div className="row">
-              <div className="segmented">
-                <button className={metric === 'beta' ? 'active' : ''} onClick={() => setMetric('beta')}>Beta</button>
-                <button className={metric === 'corr' ? 'active' : ''} onClick={() => setMetric('corr')}>Correlation</button>
+          </Card>
+          <Card title="Drawdowns" note="Loss from the running peak of total return."><DrawdownChart {...props} /></Card>
+          <Card
+            title={`Rolling ${metric === 'beta' ? 'beta' : 'correlation'} vs ${bench}`}
+            tools={
+              <div className="row">
+                <div className="segmented">
+                  <button className={metric === 'beta' ? 'active' : ''} onClick={() => setMetric('beta')}>Beta</button>
+                  <button className={metric === 'corr' ? 'active' : ''} onClick={() => setMetric('corr')}>Correlation</button>
+                </div>
+                <label className="field slider">
+                  <span>Window: {window} {freq === 'daily' ? 'days' : freq === 'weekly' ? 'weeks' : 'months'}</span>
+                  <input type="range" min={freq === 'monthly' ? 6 : 10} max={freq === 'daily' ? 504 : freq === 'weekly' ? 104 : 60} value={window} onChange={(e) => setWindow(Number(e.target.value))} />
+                </label>
               </div>
-              <label className="field slider">
-                <span>Window: {window} {freq === 'daily' ? 'days' : freq === 'weekly' ? 'weeks' : 'months'}</span>
-                <input type="range" min={freq === 'monthly' ? 6 : 10} max={freq === 'daily' ? 504 : freq === 'weekly' ? 104 : 60} value={window} onChange={(e) => setWindow(Number(e.target.value))} />
-              </label>
-            </div>
+            }
+          >
             <RollingChart {...props} window={window} metric={metric} />
-          </section>
-          <section className="panel"><CorrelationHeatmap {...props} /></section>
-          <section className="panel">
-            <label className="field inline">
-              <span>Focus ETF</span>
-              <select value={focusTicker} onChange={(e) => setFocus(e.target.value)}>
-                {selection.map((t) => <option key={t} value={t}>{t}</option>)}
-              </select>
-            </label>
-            <RegressionScatter {...props} focus={focusTicker} />
-          </section>
-          <section className="panel"><h2>Portfolio composition</h2><Holdings bench={bench} selection={selection} colorOf={colorOf} /></section>
+          </Card>
+          <div className="two-col">
+            <Card title="Correlation matrix" note="Red: negative, grey: none, blue: positive."><CorrelationHeatmap {...props} /></Card>
+            <Card
+              title="Regression vs benchmark"
+              tools={
+                <select value={focusTicker} onChange={(e) => setFocus(e.target.value)}>
+                  {selection.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
+              }
+            >
+              <RegressionScatter {...props} focus={focusTicker} />
+            </Card>
+          </div>
+          <Card title="Portfolio composition"><Holdings bench={bench} selection={selection} colorOf={colorOf} /></Card>
         </>
       )}
     </div>

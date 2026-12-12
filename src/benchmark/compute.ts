@@ -153,3 +153,17 @@ export function correlationMatrix(u: Universe, tickers: string[], range: Range, 
     return returns[0].length >= 3 ? regress(returns[0], returns[1]).corr : null
   }))
 }
+
+/** Daily returns in the range, all together and grouped by calendar year of the end date. */
+export function dailyReturns(u: Universe, t: string, range: Range): { all: number[]; byYear: Map<number, number[]> } {
+  const s = common(u, [t], range)
+  const all = simpleReturns(s.prices[0])
+  const byYear = new Map<number, number[]>()
+  all.forEach((v, i) => {
+    const y = Number(s.dates[i + 1].slice(0, 4))
+    const arr = byYear.get(y)
+    if (arr) arr.push(v)
+    else byYear.set(y, [v])
+  })
+  return { all, byYear }
+}
