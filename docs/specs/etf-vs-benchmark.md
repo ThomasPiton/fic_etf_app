@@ -1,6 +1,6 @@
 # Spec : page « ETF vs benchmark »
 
-Statut : brouillon à valider · 12/12/2026
+Statut : validée par Thomas · 12/12/2026
 
 ## 1. Contexte et objectif
 Deuxième page du site (même contrainte : statique, CSV figés, calcul dans le navigateur). Comparer statistiquement des ETF obligataires US à un benchmark, sur une période choisie, pour montrer une lecture risque / rendement de trader ETF FIC.

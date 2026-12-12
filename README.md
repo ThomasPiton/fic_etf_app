@@ -42,3 +42,7 @@ npm run build   # static site in dist/
 ## Licences
 
 Code: MIT. Charts: [Highcharts](https://www.highcharts.com/), free for personal and non-commercial use only. FRED and ICE data are subject to their providers' terms. Not investment advice.
+
+## ETF vs benchmark page
+
+`#benchmark` compares up to 8 of 14 US bond ETFs (AGG, BND, LQD, VCIT, VCSH, HYG, JNK, TLT, IEF, SHY, TIP, MBB, EMB, MUB) with a benchmark of your choice (AGG by default) since 2007: risk and return statistics (Sharpe vs BIL, beta, alpha, tracking error, information ratio, max drawdown, up/down capture), cumulative return, calendar-year returns, daily-return box plots by year, drawdowns, rolling beta and correlation, correlation matrix and regression scatter. Data: `public/data/universe_prices.csv` and `universe.json`.

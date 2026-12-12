@@ -1,6 +1,8 @@
 import Highcharts from 'highcharts/highstock'
 import 'highcharts/modules/accessibility'
 import 'highcharts/modules/exporting'
+import 'highcharts/highcharts-more'
+import 'highcharts/modules/heatmap'
 
 /** Component colors: categorical slots validated for CVD separation (see dataviz palette). */
 export const COMPONENT_COLORS = {
@@ -31,5 +33,9 @@ Highcharts.setOptions({
   legend: { itemStyle: { color: '#191919', fontWeight: '500' } },
   plotOptions: { series: { animation: false } },
 })
+
+/** Categorical slots (validated order) for compared ETFs; the benchmark is always drawn in ink. */
+export const SERIES_SLOTS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
+export const BENCH_COLOR = '#191919'
 
 export { Highcharts }

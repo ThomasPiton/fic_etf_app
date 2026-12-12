@@ -4,11 +4,13 @@ import { CumulativeChart } from './components/CumulativeChart'
 import { DailyChart, type MarketEvent } from './components/DailyChart'
 import { DurationsChart } from './components/DurationsChart'
 import { Analysis } from './components/Analysis'
+import { BenchmarkPage } from './components/benchmark/BenchmarkPage'
 import { Methodology } from './components/Methodology'
 import { loadDataset, type Dataset, type EtfId } from './data'
 import { alignEtf, empiricalDurations, runDecomposition } from './model'
 
 type Tab = 'overview' | 'covid' | 'hikes' | 'durations' | 'analysis' | 'method'
+type Page = 'decomposer' | 'benchmark'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'covid', label: 'March 2020 stress' },
@@ -34,6 +36,7 @@ const HIKE_EVENTS: MarketEvent[] = [
 export default function App() {
   const [data, setData] = useState<Dataset | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [page, setPageState] = useState<Page>(() => (window.location.hash === '#benchmark' ? 'benchmark' : 'decomposer'))
   const [tab, setTabState] = useState<Tab>(() => {
     const h = window.location.hash.slice(1)
     return TABS.some((t) => t.id === h) ? (h as Tab) : 'overview'
@@ -41,6 +44,10 @@ export default function App() {
   const setTab = (t: Tab) => {
     setTabState(t)
     history.replaceState(null, '', `#${t}`)
+  }
+  const setPage = (p: Page) => {
+    setPageState(p)
+    history.replaceState(null, '', p === 'benchmark' ? '#benchmark' : `#${tab}`)
   }
   const [etf, setEtf] = useState<EtfId>('LQD')
   const [overrides, setOverrides] = useState<Partial<Record<EtfId, { d?: number; sd?: number }>>>({})
@@ -58,6 +65,22 @@ export default function App() {
   const d = useMemo(() => (aligned ? runDecomposition(aligned, duration, spreadDuration) : null), [aligned, duration, spreadDuration])
   const emp = useMemo(() => (d && tab === 'durations' ? empiricalDurations(d, hasSpread, regWindow) : null), [d, hasSpread, regWindow, tab])
 
+  const header = (
+    <header>
+      <h1>Bond ETF Lab</h1>
+      <p className="muted">
+        {page === 'decomposer'
+          ? "Where does a bond ETF's daily return come from? Rates, credit spread, carry, and what is left: liquidity and premium / discount to NAV."
+          : 'Risk and return of 14 US bond ETFs against a benchmark of your choice, since 2007.'}
+      </p>
+      <nav className="pages">
+        <button className={page === 'decomposer' ? 'active' : ''} onClick={() => setPage('decomposer')}>Performance decomposer</button>
+        <button className={page === 'benchmark' ? 'active' : ''} onClick={() => setPage('benchmark')}>ETF vs benchmark</button>
+      </nav>
+    </header>
+  )
+  if (page === 'benchmark') return <main>{header}<BenchmarkPage /><footer className="muted">Prices: Yahoo Finance adjusted closes, frozen in the repository. Not investment advice.</footer></main>
+
   if (error) return <main><h1>Bond ETF Performance Decomposer</h1><p className="error">Data could not be loaded: {error}</p></main>
   if (!data || !params || !d) return <main><p className="muted">Loading data…</p></main>
 
@@ -65,10 +88,7 @@ export default function App() {
 
   return (
     <main>
-      <header>
-        <h1>Bond ETF Performance Decomposer</h1>
-        <p className="muted">Where does a bond ETF's daily return come from? Rates, credit spread, carry, and what is left: liquidity and premium / discount to NAV.</p>
-      </header>
+      {header}
       <nav className="tabs">
         {TABS.map((t) => (
           <button key={t.id} className={t.id === tab ? 'active' : ''} onClick={() => setTab(t.id)}>{t.label}</button>
