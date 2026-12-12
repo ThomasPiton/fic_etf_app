@@ -4,24 +4,30 @@ export function Analysis() {
     <article className="prose">
       <h2>Analysis note: what the decomposition says</h2>
 
-      <h3>1. March 2020: the residual is the liquidity story</h3>
+      <h3>1. March 2020: what the residual really contains</h3>
       <p>
-        From 14 February to 23 March 2020, LQD lost 11.9%. Rates <i>helped</i> (+7.2%, Treasury yields collapsed), spreads hurt (−11.1%),
-        and the residual took another −8.3%. HYG lost 24.3%, with a −15.6% spread effect and a −12.8% residual.
-        The worst single residual days were 19 March for LQD (−4.6%) and 16 March for HYG (−5.5%).
+        From 18 February to 20 March 2020, LQD lost 19.5%. Rates <i>helped</i> (+5.6%, Treasury yields collapsed), spreads hurt (−10.7%),
+        and the residual took −14.6%. Thanks to iShares' daily NAV history, that residual can be split in two
+        (see the <i>Premium / discount</i> tab):
+      </p>
+      <ul>
+        <li><b>The ETF trading below its NAV: −2.6%.</b> LQD went from par to a 2.8% discount on 20 March, and to 5.1% on 19 March, the
+          widest of the period. That day was also the worst residual day (−4.6%). Daily, the residual and the change in premium move together
+          (correlation 0.93 over the stress window, 0.83 since 2019): the ETF was the price-discovery venue while the bonds behind the NAV
+          were marked on stale quotes.</li>
+        <li><b>What the factor model missed against NAV: −12.0%.</b> Before December 2023 the spread series is a Moody's Baa proxy
+          calibrated in a calm regime. It widened by 1.3 points over the period; the miss implies another 1.5 points at a spread duration of 8.2,
+          about 2.8 points in total, close to the move of the actual ICE investment grade index (from about 1% to almost 4%).</li>
+      </ul>
+      <p>
+        On 23 March the Fed announced that its credit facilities would buy corporate bond ETFs. LQD jumped from a 2.8% discount to a 2.9%
+        premium in one day: +5.7 points of premium, most of that day's +6.3% residual. From 23 March to 30 April the residual recovered +12.3%,
+        as the discount closed and spreads retraced.
       </p>
       <p>
-        That residual is mostly the ETF trading below its NAV: the underlying bonds were barely trading, NAVs were marked on stale
-        quotes, and the ETF became the price-discovery venue. Reported discounts reached around 5% for LQD. When the Fed announced on
-        23 March that its credit facilities would buy corporate bond ETFs, the residual reversed: LQD posted a +6.3% residual that day and
-        +6.0% cumulated from 24 March to 30 April (+8.4% for HYG). A residual that mean-reverts after a policy shock is exactly what a
-        discount closing looks like.
-      </p>
-      <p>
-        Caveat: before December 2023 the spread series is a Moody's Baa proxy calibrated in a calm regime, which understates the March
-        2020 widening for investment grade. Part of LQD's residual is therefore spread effect the proxy missed. The empirical durations tab
-        shows the same thing from another angle: LQD's estimated spread sensitivity jumps to about 17 (vs 8 on the factsheet) in the
-        window ending 30 April 2020.
+        HYG tells a different story: its discount only reached 1.3% (20 March), so most of its −11.2% residual over the same window is the
+        model missing the high yield spread move. The lesson for a trader: the discount is real and measurable, but a big residual is not
+        automatically a liquidity signal; check it against NAV before reading it as one.
       </p>
 
       <h3>2. 2022: a pure rate shock</h3>

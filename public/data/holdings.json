@@ -1,0 +1,821 @@
+{
+ "source": "iShares 'Detailed Holdings and Analytics' downloads",
+ "etfs": {
+  "AGG": {
+   "name": "iShares Core U.S. Aggregate Bond ETF",
+   "asOf": "2026-12-10",
+   "securities": 13478,
+   "duration": 5.75,
+   "ytm": 5.33,
+   "ytw": 5.33,
+   "coupon": 3.93,
+   "maturity": 11.75,
+   "cashWeight": 0.834,
+   "sectors": [
+    [
+     "Treasury",
+     46.651
+    ],
+    [
+     "MBS Pass-Through",
+     22.836
+    ],
+    [
+     "Industrial",
+     14.293
+    ],
+    [
+     "Financial Institutions",
+     7.965
+    ],
+    [
+     "Utility",
+     2.506
+    ],
+    [
+     "CMBS",
+     1.386
+    ],
+    [
+     "Sovereign",
+     1.077
+    ],
+    [
+     "Supranational",
+     0.926
+    ],
+    [
+     "Cash & other",
+     0.834
+    ],
+    [
+     "Local Authority",
+     0.586
+    ],
+    [
+     "Other",
+     0.94
+    ]
+   ],
+   "maturityBuckets": [
+    [
+     "0-1y",
+     2.401
+    ],
+    [
+     "1-3y",
+     21.257
+    ],
+    [
+     "3-5y",
+     17.333
+    ],
+    [
+     "5-7y",
+     9.456
+    ],
+    [
+     "7-10y",
+     9.506
+    ],
+    [
+     "10-20y",
+     10.182
+    ],
+    [
+     "20y+",
+     29.03
+    ],
+    [
+     "Cash & other",
+     0.834
+    ]
+   ],
+   "locations": [
+    [
+     "United States",
+     93.15
+    ],
+    [
+     "Canada",
+     1.007
+    ],
+    [
+     "United Kingdom",
+     0.998
+    ],
+    [
+     "Supranational",
+     0.926
+    ],
+    [
+     "Japan",
+     0.538
+    ],
+    [
+     "Mexico",
+     0.369
+    ],
+    [
+     "Germany",
+     0.218
+    ],
+    [
+     "Australia",
+     0.208
+    ],
+    [
+     "Other",
+     1.752
+    ]
+   ],
+   "top10": [
+    {
+     "name": "TREASURY NOTE (OLD)",
+     "sector": "Treasury",
+     "w": 0.51273,
+     "maturityDate": "Aug 15, 2036",
+     "coupon": 4.63,
+     "ytm": 4.91,
+     "duration": 7.58
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.40511,
+     "maturityDate": "Feb 15, 2035",
+     "coupon": 4.63,
+     "ytm": 4.88,
+     "duration": 6.63
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.39396,
+     "maturityDate": "Feb 28, 2030",
+     "coupon": 4.0,
+     "ytm": 4.76,
+     "duration": 2.95
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.38952,
+     "maturityDate": "Aug 15, 2034",
+     "coupon": 3.88,
+     "ytm": 4.86,
+     "duration": 6.44
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.38791,
+     "maturityDate": "May 15, 2035",
+     "coupon": 4.25,
+     "ytm": 4.88,
+     "duration": 6.95
+    },
+    {
+     "name": "TREASURY NOTE (2OLD)",
+     "sector": "Treasury",
+     "w": 0.38733,
+     "maturityDate": "May 15, 2036",
+     "coupon": 4.38,
+     "ytm": 4.91,
+     "duration": 7.58
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.38646,
+     "maturityDate": "Aug 15, 2035",
+     "coupon": 4.25,
+     "ytm": 4.89,
+     "duration": 7.04
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.38343,
+     "maturityDate": "Nov 15, 2034",
+     "coupon": 4.25,
+     "ytm": 4.87,
+     "duration": 6.61
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.38333,
+     "maturityDate": "Feb 15, 2036",
+     "coupon": 4.13,
+     "ytm": 4.9,
+     "duration": 7.4
+    },
+    {
+     "name": "TREASURY NOTE",
+     "sector": "Treasury",
+     "w": 0.38231,
+     "maturityDate": "May 15, 2034",
+     "coupon": 4.38,
+     "ytm": 4.85,
+     "duration": 6.23
+    }
+   ]
+  },
+  "LQD": {
+   "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+   "asOf": "2026-12-10",
+   "securities": 3212,
+   "duration": 7.66,
+   "ytm": 6.04,
+   "ytw": 6.03,
+   "coupon": 4.8,
+   "maturity": 12.76,
+   "cashWeight": 0.9,
+   "sectors": [
+    [
+     "Banking",
+     22.307
+    ],
+    [
+     "Technology",
+     13.391
+    ],
+    [
+     "Healthcare",
+     11.616
+    ],
+    [
+     "Communications",
+     11.576
+    ],
+    [
+     "Energy",
+     7.595
+    ],
+    [
+     "Consumer Cyclical",
+     7.442
+    ],
+    [
+     "Consumer Non-Cyclical",
+     5.309
+    ],
+    [
+     "Capital Goods",
+     4.779
+    ],
+    [
+     "Electric",
+     4.35
+    ],
+    [
+     "Insurance",
+     4.227
+    ],
+    [
+     "Other",
+     7.408
+    ]
+   ],
+   "maturityBuckets": [
+    [
+     "0-1y",
+     0
+    ],
+    [
+     "1-3y",
+     0.116
+    ],
+    [
+     "3-5y",
+     20.088
+    ],
+    [
+     "5-7y",
+     17.127
+    ],
+    [
+     "7-10y",
+     20.879
+    ],
+    [
+     "10-20y",
+     17.013
+    ],
+    [
+     "20y+",
+     23.877
+    ],
+    [
+     "Cash & other",
+     0.9
+    ]
+   ],
+   "locations": [
+    [
+     "United States",
+     85.768
+    ],
+    [
+     "United Kingdom",
+     4.46
+    ],
+    [
+     "Canada",
+     2.453
+    ],
+    [
+     "Japan",
+     1.916
+    ],
+    [
+     "Australia",
+     0.849
+    ],
+    [
+     "Belgium",
+     0.714
+    ],
+    [
+     "Spain",
+     0.686
+    ],
+    [
+     "Ireland",
+     0.621
+    ],
+    [
+     "Other",
+     1.632
+    ]
+   ],
+   "top10": [
+    {
+     "name": "ANHEUSER-BUSCH COMPANIES LLC",
+     "sector": "Consumer Non-Cyclical",
+     "w": 0.18026,
+     "maturityDate": "Feb 01, 2046",
+     "coupon": 4.9,
+     "ytm": 6.09,
+     "duration": 11.35
+    },
+    {
+     "name": "SPACE EXPLORATION TECHNOLOGIES COR 144A",
+     "sector": "Communications",
+     "w": 0.16633,
+     "maturityDate": "Jul 15, 2031",
+     "coupon": 5.35,
+     "ytm": 7.5,
+     "duration": 3.9
+    },
+    {
+     "name": "CVS HEALTH CORP",
+     "sector": "Healthcare",
+     "w": 0.16233,
+     "maturityDate": "Mar 25, 2048",
+     "coupon": 5.05,
+     "ytm": 6.48,
+     "duration": 11.77
+    },
+    {
+     "name": "PARAMOUNT SKYDANCE CORP 144A",
+     "sector": "Communications",
+     "w": 0.15824,
+     "maturityDate": "Oct 15, 2031",
+     "coupon": 7.05,
+     "ytm": 7.34,
+     "duration": 4.01
+    },
+    {
+     "name": "T-MOBILE USA INC",
+     "sector": "Communications",
+     "w": 0.14313,
+     "maturityDate": "Apr 15, 2030",
+     "coupon": 3.88,
+     "ytm": 5.52,
+     "duration": 3.03
+    },
+    {
+     "name": "GOLDMAN SACHS GROUP INC/THE",
+     "sector": "Banking",
+     "w": 0.1429,
+     "maturityDate": "Oct 01, 2037",
+     "coupon": 6.75,
+     "ytm": 6.4,
+     "duration": 7.59
+    },
+    {
+     "name": "PFIZER INVESTMENT ENTERPRISES PTE",
+     "sector": "Healthcare",
+     "w": 0.14132,
+     "maturityDate": "May 19, 2053",
+     "coupon": 5.3,
+     "ytm": 6.15,
+     "duration": 13.11
+    },
+    {
+     "name": "AMAZON.COM INC",
+     "sector": "Consumer Cyclical",
+     "w": 0.13515,
+     "maturityDate": "Mar 13, 2036",
+     "coupon": 4.88,
+     "ytm": 5.81,
+     "duration": 7.17
+    },
+    {
+     "name": "META PLATFORMS INC",
+     "sector": "Communications",
+     "w": 0.13429,
+     "maturityDate": "Nov 15, 2035",
+     "coupon": 4.88,
+     "ytm": 6.04,
+     "duration": 7.02
+    },
+    {
+     "name": "META PLATFORMS INC",
+     "sector": "Communications",
+     "w": 0.13345,
+     "maturityDate": "May 15, 2056",
+     "coupon": 6.3,
+     "ytm": 7.15,
+     "duration": 12.28
+    }
+   ]
+  },
+  "HYG": {
+   "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+   "asOf": "2026-12-10",
+   "securities": 1339,
+   "duration": 3.14,
+   "ytm": 8.58,
+   "ytw": 8.44,
+   "coupon": 6.74,
+   "maturity": 5.61,
+   "cashWeight": 0.135,
+   "sectors": [
+    [
+     "Consumer Cyclical",
+     17.276
+    ],
+    [
+     "Communications",
+     14.883
+    ],
+    [
+     "Energy",
+     11.644
+    ],
+    [
+     "Technology",
+     10.321
+    ],
+    [
+     "Capital Goods",
+     9.928
+    ],
+    [
+     "Healthcare",
+     7.397
+    ],
+    [
+     "Basic Industry",
+     5.503
+    ],
+    [
+     "Finance Companies",
+     4.576
+    ],
+    [
+     "Consumer Non-Cyclical",
+     4.16
+    ],
+    [
+     "Insurance",
+     4.129
+    ],
+    [
+     "Other",
+     10.184
+    ]
+   ],
+   "maturityBuckets": [
+    [
+     "0-1y",
+     0.191
+    ],
+    [
+     "1-3y",
+     22.837
+    ],
+    [
+     "3-5y",
+     35.252
+    ],
+    [
+     "5-7y",
+     26.127
+    ],
+    [
+     "7-10y",
+     11.397
+    ],
+    [
+     "10-20y",
+     0.203
+    ],
+    [
+     "20y+",
+     3.856
+    ],
+    [
+     "Cash & other",
+     0.135
+    ]
+   ],
+   "locations": [
+    [
+     "United States",
+     88.445
+    ],
+    [
+     "Canada",
+     3.188
+    ],
+    [
+     "United Kingdom",
+     1.531
+    ],
+    [
+     "Japan",
+     1.483
+    ],
+    [
+     "France",
+     0.991
+    ],
+    [
+     "Australia",
+     0.667
+    ],
+    [
+     "Macau",
+     0.663
+    ],
+    [
+     "Germany",
+     0.568
+    ],
+    [
+     "Other",
+     2.329
+    ]
+   ],
+   "top10": [
+    {
+     "name": "1261229 BC LTD 144A",
+     "sector": "Healthcare",
+     "w": 0.5416799999999999,
+     "maturityDate": "Apr 15, 2032",
+     "coupon": 10.0,
+     "ytm": 8.99,
+     "duration": 2.81
+    },
+    {
+     "name": "PARAMOUNT SKYDANCE CORP 144A",
+     "sector": "Communications",
+     "w": 0.49161,
+     "maturityDate": "Oct 15, 2031",
+     "coupon": 8.25,
+     "ytm": 8.92,
+     "duration": 3.62
+    },
+    {
+     "name": "MERIDIAN ARC HOLDCO LLC 144A",
+     "sector": "Technology",
+     "w": 0.39593,
+     "maturityDate": "Apr 30, 2031",
+     "coupon": 6.25,
+     "ytm": 9.73,
+     "duration": 3.73
+    },
+    {
+     "name": "ECHOSTAR CORP",
+     "sector": "Communications",
+     "w": 0.38021,
+     "maturityDate": "Nov 30, 2029",
+     "coupon": 10.75,
+     "ytm": 8.29,
+     "duration": 0.03
+    },
+    {
+     "name": "SOFTBANK GROUP CORP 144A",
+     "sector": "Communications",
+     "w": 0.3509,
+     "maturityDate": "Apr 01, 2032",
+     "coupon": 9.25,
+     "ytm": 11.44,
+     "duration": 3.97
+    },
+    {
+     "name": "SOFTBANK GROUP CORP 144A",
+     "sector": "Communications",
+     "w": 0.33811,
+     "maturityDate": "Apr 01, 2034",
+     "coupon": 9.75,
+     "ytm": 11.74,
+     "duration": 5.03
+    },
+    {
+     "name": "CLOUD SOFTWARE GROUP LLC 144A",
+     "sector": "Technology",
+     "w": 0.33445,
+     "maturityDate": "Mar 31, 2029",
+     "coupon": 6.5,
+     "ytm": 7.21,
+     "duration": 1.73
+    },
+    {
+     "name": "QUIKRETE HOLDINGS INC 144A",
+     "sector": "Capital Goods",
+     "w": 0.33305,
+     "maturityDate": "Mar 01, 2032",
+     "coupon": 6.38,
+     "ytm": 6.66,
+     "duration": 3.47
+    },
+    {
+     "name": "PARAMOUNT SKYDANCE CORP 144A",
+     "sector": "Communications",
+     "w": 0.30692,
+     "maturityDate": "Oct 15, 2034",
+     "coupon": 8.88,
+     "ytm": 9.82,
+     "duration": 4.89
+    },
+    {
+     "name": "PR RNO PROPERTY OWNER 1 LLC 144A",
+     "sector": "Technology",
+     "w": 0.30661,
+     "maturityDate": "May 01, 2031",
+     "coupon": 6.5,
+     "ytm": 11.76,
+     "duration": 3.63
+    }
+   ]
+  },
+  "TLT": {
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "asOf": "2026-12-10",
+   "securities": 41,
+   "duration": 14.97,
+   "ytm": 5.36,
+   "ytw": 5.36,
+   "coupon": 3.67,
+   "maturity": 26.06,
+   "cashWeight": 0.043,
+   "sectors": [
+    [
+     "Treasuries",
+     99.957
+    ],
+    [
+     "Cash & other",
+     0.043
+    ]
+   ],
+   "maturityBuckets": [
+    [
+     "0-1y",
+     0
+    ],
+    [
+     "1-3y",
+     0
+    ],
+    [
+     "3-5y",
+     0
+    ],
+    [
+     "5-7y",
+     0
+    ],
+    [
+     "7-10y",
+     0
+    ],
+    [
+     "10-20y",
+     0.39
+    ],
+    [
+     "20y+",
+     99.567
+    ],
+    [
+     "Cash & other",
+     0.043
+    ]
+   ],
+   "locations": [
+    [
+     "United States",
+     99.957
+    ]
+   ],
+   "top10": [
+    {
+     "name": "TREASURY BOND (2OLD)",
+     "sector": "Treasuries",
+     "w": 4.05825,
+     "maturityDate": "May 15, 2056",
+     "coupon": 5.0,
+     "ytm": 5.3,
+     "duration": 14.73
+    },
+    {
+     "name": "TREASURY BOND (OLD)",
+     "sector": "Treasuries",
+     "w": 4.05803,
+     "maturityDate": "Aug 15, 2056",
+     "coupon": 5.13,
+     "ytm": 5.29,
+     "duration": 14.53
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 4.05639,
+     "maturityDate": "May 15, 2054",
+     "coupon": 4.63,
+     "ytm": 5.33,
+     "duration": 14.5
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 4.01342,
+     "maturityDate": "May 15, 2055",
+     "coupon": 4.75,
+     "ytm": 5.32,
+     "duration": 14.66
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 3.95031,
+     "maturityDate": "Nov 15, 2053",
+     "coupon": 4.75,
+     "ytm": 5.34,
+     "duration": 14.29
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 3.90492,
+     "maturityDate": "Feb 15, 2056",
+     "coupon": 4.75,
+     "ytm": 5.31,
+     "duration": 14.65
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 3.87473,
+     "maturityDate": "Feb 15, 2055",
+     "coupon": 4.63,
+     "ytm": 5.32,
+     "duration": 14.5
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 3.82425,
+     "maturityDate": "Nov 15, 2055",
+     "coupon": 4.63,
+     "ytm": 5.31,
+     "duration": 14.86
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 3.80869,
+     "maturityDate": "Aug 15, 2054",
+     "coupon": 4.25,
+     "ytm": 5.33,
+     "duration": 14.65
+    },
+    {
+     "name": "TREASURY BOND",
+     "sector": "Treasuries",
+     "w": 3.78672,
+     "maturityDate": "Feb 15, 2054",
+     "coupon": 4.25,
+     "ytm": 5.34,
+     "duration": 14.52
+    }
+   ]
+  }
+ }
+}

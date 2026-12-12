@@ -25,6 +25,7 @@ Views: cumulative contributions, March 2020 stress, 2022 rate shock, empirical (
 | `spreads.csv` | ICE BofA US Corporate / High Yield OAS (FRED, from Dec 2023), Moody's Baa−10y proxy before (see Methodology) |
 | `moodys.csv` | FRED BAA10Y, AAA10Y |
 | `etf_params.json` | Default durations (approximate, iShares factsheets) |
+| `premium.csv` | Close / NAV − 1 for AGG, LQD, HYG, TLT (iShares NAV history, Yahoo unadjusted close) |
 
 ## Develop
 
@@ -42,3 +43,9 @@ npm run build   # static site in dist/
 ## Licences
 
 Code: MIT. Charts: [Highcharts](https://www.highcharts.com/), free for personal and non-commercial use only. FRED and ICE data are subject to their providers' terms. Not investment advice.
+
+## ETF vs benchmark page
+
+`#benchmark` compares up to 8 of 14 US bond ETFs (AGG, BND, LQD, VCIT, VCSH, HYG, JNK, TLT, IEF, SHY, TIP, MBB, EMB, MUB) with a benchmark of your choice (AGG by default) since 2007: risk and return statistics (Sharpe vs BIL, beta, alpha, tracking error, information ratio, max drawdown, up/down capture), cumulative return, calendar-year returns, daily-return box plots by year, drawdowns, rolling beta and correlation, correlation matrix and regression scatter. Data: `public/data/universe_prices.csv` and `universe.json`.
+
+Holdings: `public/data/holdings.json` summarises iShares "Detailed Holdings and Analytics" downloads (AGG, LQD, HYG, TLT) with `scripts/build_holdings.py`: aggregates and top 10 lines only, as iShares content is for personal, non-commercial use.

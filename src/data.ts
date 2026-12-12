@@ -15,6 +15,8 @@ export interface Dataset {
   prices: Table
   rates: Table
   spreads: Table
+  /** ETF close / NAV − 1 (iShares NAV history), for the ETFs that have it */
+  premium: Table | null
   params: Record<EtfId, EtfParams>
   spreadsNote: string
 }
@@ -26,11 +28,12 @@ async function fetchText(file: string): Promise<string> {
 }
 
 export async function loadDataset(): Promise<Dataset> {
-  const [prices, rates, spreads, params] = await Promise.all([
+  const [prices, rates, spreads, params, premium] = await Promise.all([
     fetchText('prices.csv').then(parseCsv),
     fetchText('rates.csv').then(parseCsv),
     fetchText('spreads.csv').then(parseCsv),
     fetchText('etf_params.json').then((t) => JSON.parse(t)),
+    fetchText('premium.csv').then(parseCsv).catch(() => null),
   ])
-  return { prices, rates, spreads, params: params.etfs, spreadsNote: params.spreadsNote ?? '' }
+  return { prices, rates, spreads, premium, params: params.etfs, spreadsNote: params.spreadsNote ?? '' }
 }
