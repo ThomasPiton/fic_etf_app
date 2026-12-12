@@ -1,7 +1,36 @@
 :root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2328;
+  color: #191919;
   background: #ffffff;
+  --muted: #666666;
+  --line: #d0d7de;
+  --accent: #257de0;
 }
 body { margin: 0; }
 main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.muted { color: var(--muted); }
+.error { color: #b42318; font-weight: 500; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 16px 0; flex-wrap: wrap; }
+.tabs button { background: none; border: none; padding: 10px 14px; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.tabs button.active { color: #191919; border-bottom-color: var(--accent); font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin-bottom: 16px; }
+.segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.segmented button { border: none; background: #fff; padding: 6px 14px; font: inherit; cursor: pointer; }
+.segmented button.active { background: #191919; color: #fff; }
+.etf-name { color: var(--muted); font-size: 0.9rem; align-self: center; flex: 1 1 200px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.field input[type='number'] { width: 90px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; color: #191919; }
+.slider { margin-bottom: 12px; max-width: 360px; }
+button.link { background: none; border: none; color: var(--accent); cursor: pointer; font: inherit; padding: 6px 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 4px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-width: 120px; display: flex; flex-direction: column; gap: 4px; }
+.tile-label { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.tile-label i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.tile-value { font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+table.data { border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin: 8px 0 24px; }
+table.data th, table.data td { padding: 4px 10px; text-align: right; border-bottom: 1px solid #eef0f2; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+.prose { max-width: 760px; line-height: 1.6; }
+.formula { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+footer { margin-top: 32px; font-size: 0.85rem; }

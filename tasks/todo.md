@@ -7,10 +7,10 @@
 - [x] **T5 Interpolation de courbe** : taux à maturité D. Fin : tests (points exacts, entre deux nœuds, hors bornes).
 - [x] **T6 Décomposition A** : portage, taux, spread, résidu. Fin : test somme = rendement (< 1e-10), corrélation TLT > 0,9 sur les vraies données (spread à valider après T3).
 - [x] **T7 MCO glissante C** : bêtas sur fenêtre N. Fin : test contre une régression connue.
-- [ ] **T8 Layout et navigation** : 5 onglets, sélecteur d'ETF, champs D/SD, message d'erreur si CSV manquant. Fin : visible en local.
-- [ ] **T9 Vue Overview** : contributions cumulées Highstock. Fin : recalcul < 300 ms au changement de D.
+- [x] **T8 Layout et navigation** : 5 onglets, sélecteur d'ETF, champs D/SD, message d'erreur si CSV manquant. Fin : visible en local.
+- [x] **T9 Vue Overview** : contributions cumulées Highstock. Fin : recalcul < 300 ms au changement de D.
 - [ ] **T10 Vue March 2020** : barres empilées + annotations Fed. Fin : résidu LQD/HYG visible autour du 20/03.
 - [ ] **T11 Vue 2022 rate shock**. Fin : effet taux dominant visible.
-- [ ] **T12 Vue Empirical durations** : bêtas vs factsheet, curseur N. Fin : curseur met à jour le graphique.
+- [x] **T12 Vue Empirical durations** : bêtas vs factsheet, curseur N. Fin : curseur met à jour le graphique.
 - [ ] **T13 Methodology & note** (anglais) à partir des chiffres réels. Fin : relue par Thomas.
 - [ ] **T14 Déploiement Pages** : Action de build, base path, README (licence Highcharts, données). Fin : site accessible une fois le dépôt public.
