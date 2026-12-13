@@ -26,6 +26,7 @@ export type Component = keyof typeof COMPONENT_LABELS
 Highcharts.setOptions({
   chart: { backgroundColor: 'transparent', style: { fontFamily: 'inherit' } },
   credits: { enabled: false },
+  exporting: { buttons: { contextButton: { enabled: false } } },
   time: { timezone: 'UTC' },
   lang: { thousandsSep: ',' },
   xAxis: { lineColor: '#d0d7de', tickColor: '#d0d7de', labels: { style: { color: '#666666' } } },
@@ -35,7 +36,11 @@ Highcharts.setOptions({
 })
 
 /** Categorical slots (validated order) for compared ETFs; the benchmark is always drawn in ink. */
-export const SERIES_SLOTS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
+// Deeper steps than the default palette for contrast on white; order validated for colour-blind separation of adjacent series
+// (dataviz validate_palette.js). Lines also carry direct end labels, so identity never relies on colour alone.
+export const SERIES_SLOTS = ['#1f6fd1', '#e8590c', '#0f9d8a', '#c98a00', '#d6407f', '#2b8a3e', '#6741d9', '#c92a2a']
+/** Diverging red (negative) / grey (zero) / blue (positive) for correlations. */
+export const DIVERGING = { neg: '#c92a2a', mid: '#efefef', pos: '#1f6fd1' }
 export const BENCH_COLOR = '#191919'
 
 export { Highcharts }

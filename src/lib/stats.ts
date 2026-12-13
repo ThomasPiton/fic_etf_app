@@ -127,7 +127,7 @@ export interface BoxStats {
   outliers: number[]
 }
 
-function quantile(sorted: number[], q: number): number {
+export function quantile(sorted: number[], q: number): number {
   const pos = (sorted.length - 1) * q
   const lo = Math.floor(pos)
   const hi = Math.ceil(pos)
@@ -171,4 +171,28 @@ export function rollingBetaCorr(r: number[], rb: number[], window: number): { be
     corr.push(vx > 0 && vy > 0 ? cov / Math.sqrt(vx * vy) : null)
   }
   return { beta, corr }
+}
+
+/** Sample skewness and excess kurtosis. */
+export function moments(x: number[]): { mean: number; std: number; skew: number; kurt: number } {
+  const n = x.length
+  const m = mean(x)
+  const s = std(x)
+  let m3 = 0, m4 = 0
+  for (const v of x) { const d = (v - m) / s; m3 += d ** 3; m4 += d ** 4 }
+  return { mean: m, std: s, skew: m3 / n, kurt: m4 / n - 3 }
+}
+
+/** Gaussian kernel density on a grid, Silverman bandwidth. */
+export function kde(x: number[], grid: number[]): number[] {
+  const n = x.length
+  const s = [...x].sort((a, b) => a - b)
+  const iqr = quantile(s, 0.75) - quantile(s, 0.25)
+  const h = 0.9 * Math.min(std(x), iqr / 1.34 || std(x)) * n ** -0.2
+  const c = 1 / (n * h * Math.sqrt(2 * Math.PI))
+  return grid.map((g) => {
+    let acc = 0
+    for (const v of x) acc += Math.exp(-0.5 * ((g - v) / h) ** 2)
+    return acc * c
+  })
 }

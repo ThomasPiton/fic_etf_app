@@ -12,12 +12,12 @@ const COLUMNS: { key: Key; label: string; title: string; fmt: (r: StatsRow) => s
   { key: 'sharpe', label: 'Sharpe', title: 'Excess return over BIL (T-bills) / volatility', fmt: (r) => num(r.sharpe) },
   { key: 'beta', label: 'Beta', title: 'OLS beta vs benchmark', fmt: (r) => num(r.beta) },
   { key: 'alpha', label: 'Alpha', title: 'Annualised OLS intercept', fmt: (r) => pct(r.alpha) },
-  { key: 'corr', label: 'Corr.', title: 'Correlation with benchmark', fmt: (r) => num(r.corr) },
+  { key: 'corr', label: 'Corr.', title: 'Correlation with benchmark', fmt: (r) => pct(r.corr, 0) },
   { key: 'te', label: 'Tracking err.', title: 'Annualised std of return difference', fmt: (r) => pct(r.te) },
   { key: 'ir', label: 'Info ratio', title: '(Ann. return − benchmark ann. return) / tracking error', fmt: (r) => num(r.ir) },
-  { key: 'mdd', label: 'Max DD', title: 'Maximum drawdown (daily prices)', fmt: (r) => `${pct(r.mdd)} (${r.mddTrough})` },
-  { key: 'up', label: 'Up capture', title: 'Mean return when benchmark is up / benchmark mean', fmt: (r) => num(r.up) },
-  { key: 'down', label: 'Down capture', title: 'Mean return when benchmark is down / benchmark mean', fmt: (r) => num(r.down) },
+  { key: 'mdd', label: 'Max DD', title: 'Maximum drawdown (daily prices)', fmt: (r) => pct(r.mdd) },
+  { key: 'up', label: 'Up capture', title: 'Mean return when benchmark is up / benchmark mean', fmt: (r) => pct(r.up, 0) },
+  { key: 'down', label: 'Down capture', title: 'Mean return when benchmark is down / benchmark mean', fmt: (r) => pct(r.down, 0) },
 ]
 
 export function StatsTable({ u, bench, selection, colorOf, range, freq }: {
@@ -49,7 +49,7 @@ export function StatsTable({ u, bench, selection, colorOf, range, freq }: {
             <tr key={t} className={t === bench ? 'bench' : ''}>
               <td><i className="swatch" style={{ background: t === bench ? '#191919' : colorOf(t) }} />{t}{t === bench ? ' (bench)' : ''}</td>
               <td>{row?.start ?? ''}</td>
-              {COLUMNS.map((c) => <td key={c.key}>{row ? c.fmt(row) : 'n/a'}</td>)}
+              {COLUMNS.map((c) => <td key={c.key} title={c.key === 'mdd' && row ? `Trough on ${row.mddTrough}` : undefined}>{row ? c.fmt(row) : 'n/a'}</td>)}
             </tr>
           ))}
         </tbody>
