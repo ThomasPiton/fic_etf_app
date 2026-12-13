@@ -11,7 +11,7 @@ export function CumulativeChart({ d, etf, hasSpread }: { d: Decomposition; etf: 
     const x = d.dates.map(toMs)
     return {
       title: { text: `${etf}: cumulative contributions`, align: 'left' },
-      subtitle: { text: 'Sum of daily contributions, in % of NAV', align: 'left' },
+      subtitle: { text: 'Sum of daily contributions in % of NAV, rebased to zero at the start of the selected period', align: 'left' },
       rangeSelector: {
         selected: 5,
         buttons: [
@@ -25,7 +25,13 @@ export function CumulativeChart({ d, etf, hasSpread }: { d: Decomposition; etf: 
       },
       legend: { enabled: true },
       yAxis: { title: { text: '%' }, labels: { format: '{value:.0f}%' }, opposite: false, plotLines: [{ value: 0, color: '#b0b7bf', width: 1 }] },
-      tooltip: { split: false, shared: true, valueDecimals: 2, valueSuffix: '%' },
+      // compare: 'value' subtracts the first visible point, so every series restarts at 0 when the range changes
+      plotOptions: { series: { compare: 'value', compareStart: true } },
+      tooltip: {
+        split: false,
+        shared: true,
+        pointFormat: '<span style="color:{series.color}">●</span> {series.name}: <b>{point.change:.2f}%</b><br/>',
+      },
       series: ORDER.filter((c) => c !== 'spread' || hasSpread).map((c) => {
         const cum = cumulativeSum(d[c === 'total' ? 'total' : c])
         return {
